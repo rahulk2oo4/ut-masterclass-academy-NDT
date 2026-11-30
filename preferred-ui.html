@@ -1135,7 +1135,6 @@ openLesson=function(mi,li){
  const selectedChapter=detail&&detail.chapter;
  const depthTopic=null;
  const topicTitle=detail&&detail.heading?detail.heading:cleanTitle;
- const primaryParagraphs=detail&&detail.paragraphs&&detail.paragraphs.length?detail.paragraphs:[objective];
  const figure=(detail&&detail.diagram)||courseDiagrams[mi]||"";
  const referenceImages=detail&&detail.referenceImages?detail.referenceImages:[];
  const references=detail&&detail.references?detail.references:[];
@@ -1144,6 +1143,7 @@ openLesson=function(mi,li){
  const showQuality=/limitations|safety|report|quality|troubleshoot|uncertainty|ethics|acceptance|false call/i.test(name);
  const showVariables=/parameter|variable|setting|frequency|velocity|wavelength|resolution|sensitivity|calibration|geometry|coverage|scan|focal|exposure|emissivity|depth|impedance|lift.off|pixel|threshold/i.test(name);
  const objective=detail&&detail.lessonLead?detail.lessonLead:"Study "+cleanTitle+" in "+m.name+" and understand its physical principle, practical variables, equipment requirements and limitations.";
+ const primaryParagraphs=detail&&detail.paragraphs&&detail.paragraphs.length?detail.paragraphs:[objective];
  const depthHtml="";
  const chapterHtml=selectedChapter?'<section class="lesson-topic-card"><div class="lesson-topic-kicker">RELATED METHOD DETAIL</div><h2>'+escHtml(selectedChapter.title)+'</h2>'+paras(selectedChapter.paragraphs)+'</section>':'';
  const methodSetup=showEquipment&&detail&&detail.equipment&&detail.equipment.length?'<section class="lesson-topic-card"><div class="lesson-topic-kicker">EQUIPMENT AND COMPONENTS</div><h2>Equipment used for this topic</h2>'+list(detail.equipment)+'</section>':'';
