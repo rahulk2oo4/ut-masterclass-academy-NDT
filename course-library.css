@@ -14,3 +14,13 @@ body.ndt-course-mode .app{display:block;min-height:100vh}body.ndt-course-mode .s
 .ndt-glossary-term{border-bottom:1px dotted #66584e;cursor:help;position:relative}.ndt-glossary-term:hover:after,.ndt-glossary-term:focus:after{content:attr(data-definition);position:absolute;z-index:40;left:0;bottom:calc(100% + 9px);width:min(310px,75vw);padding:13px 15px;background:var(--cm);color:white;font-size:15px;line-height:1.5;font-weight:400;border-radius:3px;box-shadow:0 8px 22px #32151b33;white-space:normal}.ndt-glossary-term:hover:before,.ndt-glossary-term:focus:before{content:"";position:absolute;z-index:41;left:15px;bottom:100%;border:7px solid transparent;border-top-color:var(--cm)}
 .ndt-reading-note{background:#f1e5d9;border-left:4px solid var(--brown);padding:16px 18px;margin:24px 0;color:#4e392e;line-height:1.7}.ndt-back-top{display:inline-block;margin:0 0 16px;border:0;background:none;color:#1769c2;text-decoration:underline;cursor:pointer;font-size:15px}.ndt-course-footer{border-top:1px solid var(--line);margin-top:38px;padding-top:20px;color:#75685f;font-size:13px;line-height:1.6}.ndt-empty-note{padding:16px;background:#f1e5d9;border-left:4px solid var(--brown);line-height:1.65;color:#513d31}
 @media(max-width:850px){.ndt-course-header{height:auto;align-items:flex-start;flex-direction:column;gap:9px;padding:14px 18px}.ndt-course-body{grid-template-columns:1fr}.ndt-course-side{position:relative;top:0;height:auto;max-height:280px;border-right:0;border-bottom:1px solid var(--line);padding:15px 14px}.ndt-course-main{padding:25px 20px 55px}.ndt-course-main p{font-size:16px}.ndt-method-index{grid-template-columns:1fr}.ndt-course-links{gap:16px}.ndt-course-links button{font-size:13px}}
+/* Course Library reading refinements */
+.ndt-course-main h1,.ndt-reading h1{font-family:Georgia,"Times New Roman",serif;color:#8e1730}
+.ndt-course-main h2,.ndt-reading h2{font-family:Georgia,"Times New Roman",serif;color:#694735}
+.ndt-breadcrumb button,.ndt-topic-group button,.ndt-back-top{color:#8e1730}
+.ndt-course-main a,.ndt-reading a{color:#8e1730;text-decoration-thickness:1px;text-underline-offset:3px}
+.ndt-course-main a:hover,.ndt-reading a:hover{color:#581321}
+.ndt-lesson-lead{padding:17px 20px;background:#f1e5d9;border-left:4px solid #8e1730;color:#513d31!important;font-family:Georgia,"Times New Roman",serif;font-size:19px!important}
+.ndt-reading-figure img{max-width:100%;border:1px solid #e8d9c9;background:#fffdf9}
+.ndt-reading ul{padding-left:28px;margin:12px 0 24px;max-width:1100px}
+.ndt-reading li{font-size:17px;line-height:1.65;margin:6px 0;color:#39332e}
