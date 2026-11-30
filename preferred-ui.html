@@ -1089,8 +1089,8 @@ openLesson=function(mi,li){
  const foundationContentHtml=utFoundationHtml&&utFoundationHtml.trim()?utFoundationHtml:foundationFallback;
  const selectedChapter=detail&&detail.chapter;
  const depthTopic=null;
- const topicTitle=detail&&detail.exactSpecific?detail.heading:(selectedChapter?selectedChapter.title:detail&&detail.heading?detail.heading:cleanTitle);
- const primaryParagraphs=detail&&detail.exactSpecific?detail.paragraphs:(selectedChapter?selectedChapter.paragraphs:(detail?detail.paragraphs:[objective]));
+ const topicTitle=detail&&detail.heading?detail.heading:cleanTitle;
+ const primaryParagraphs=detail&&detail.paragraphs&&detail.paragraphs.length?detail.paragraphs:[objective];
  const figure=(detail&&detail.diagram)||courseDiagrams[mi]||"";
  const showEquipment=/probe|transducer|sensor|equipment|setup|instrument|coil|detector|camera|antenna|source|optical|wedge|array/i.test(name);
  const showProcedure=/sequence|workflow|procedure|inspection|scan|acquisition|process|preparation|loading|path planning|monitoring plan/i.test(name);
@@ -1114,10 +1114,10 @@ openLesson=function(mi,li){
  '<div class="lesson-study-layout"><nav class="lesson-study-toc"><b>LESSON CONTENTS</b><a href="#lesson-objective">Learning objective</a><a href="#lesson-explanation">Detailed explanation</a>'+(figure?'<a href="#lesson-illustration">Illustrated principle</a>':'')+(selectedChapter?'<a href="#lesson-method-detail">Method-specific detail</a>':'')+(methodSetup?'<a href="#lesson-equipment">Equipment</a>':'')+(workflow?'<a href="#lesson-workflow">Procedure</a>':'')+(vars?'<a href="#lesson-variables">Important variables</a>':'')+'<a href="#lesson-example">Worked application</a><a href="#lesson-errors">Common mistakes</a><a href="#lesson-terms">Technical terms</a></nav>'+
  '<main class="lesson-study-main">'+(utFoundationLesson?foundationContentHtml:'')+
  '<section class="lesson-topic-card" id="lesson-objective"><div class="lesson-topic-kicker">LEARNING OBJECTIVE</div><h2>'+escHtml(cleanTitle)+'</h2><p>'+escHtml(objective)+'</p>'+(detail&&detail.lessonPoints.length?list(detail.lessonPoints):'')+'</section>'+
- '<section class="lesson-topic-card" id="lesson-explanation"><div class="lesson-topic-kicker">DETAILED EXPLANATION</div><h2>'+escHtml(topicTitle)+'</h2>'+paras(primaryParagraphs)+'</section>'+depthHtml+
+ '<section class="lesson-topic-card" id="lesson-explanation"><div class="lesson-topic-kicker">TOPIC-SPECIFIC THEORY</div><h2>'+escHtml(topicTitle)+'</h2>'+paras(primaryParagraphs)+'</section>'+depthHtml+
  (figure?'<section class="lesson-topic-card" id="lesson-illustration"><div class="lesson-topic-kicker">ILLUSTRATED TECHNICAL PRINCIPLE</div><figure class="lesson-topic-image">'+figure+'<figcaption>'+escHtml(cleanTitle)+' — conceptual diagram. Actual equipment geometry and settings must follow the approved procedure.</figcaption></figure></section>':'')+
  (formula?'<section class="lesson-topic-card">'+formula+'</section>':'')+
- (selectedChapter?'<section class="lesson-topic-card" id="lesson-method-detail"><div class="lesson-topic-kicker">METHOD-SPECIFIC TECHNICAL DETAIL</div><h2>'+escHtml(selectedChapter.title)+'</h2>'+paras(selectedChapter.paragraphs)+'</section>':'')+
+ (selectedChapter?'<section class="lesson-topic-card" id="lesson-method-detail"><div class="lesson-topic-kicker">RELATED METHOD REFERENCE</div><h2>'+escHtml(selectedChapter.title)+'</h2>'+paras(selectedChapter.paragraphs)+'</section>':'')+
  methodSetup+
  workflow+
  vars+
