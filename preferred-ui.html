@@ -445,7 +445,7 @@ const levelDescriptions=[
 let groups=[];
 if(m.key==="UT"){groups=[[0,5],[5,12],[12,20],[20,28],[28,35],[35,m.lessons.length]];}
 else{for(let n=0;n<6;n++){const a=Math.floor(m.lessons.length*n/6),b=Math.floor(m.lessons.length*(n+1)/6);if(b>a)groups.push([a,b]);}}
-let html='<style>
+let html=`<style>
 .tb-index{--acl-ink:#14283f;--acl-muted:#64748b;--acl-accent:#087e8b;--acl-line:#dce6eb;max-width:1160px;margin:0 auto;background:#f3f7f9;border:1px solid #e2eaee;border-radius:21px;padding:clamp(13px,2.2vw,25px)}
 .tb-index .tb-progress{height:9px;background:#dce8ec;border-radius:20px;overflow:hidden;margin:10px 0 24px}.tb-index .tb-progress span{display:block;height:100%;background:linear-gradient(90deg,#087e8b,#42b9b2);border-radius:20px}
 .tb-index .tb-level-group{margin:24px 0}.tb-index .tb-level-heading{display:flex;gap:13px;align-items:flex-start;margin:0 0 12px}.tb-index .tb-level-number{background:#e3f3f3;color:#087e8b;border:1px solid #c5e4e4;border-radius:9px;padding:9px 11px;font-size:10px;font-weight:900;letter-spacing:1px;white-space:nowrap}
@@ -456,7 +456,7 @@ let html='<style>
 .tb-index .btn.primary{background:#087e8b;border-color:#087e8b;color:#fff;border-radius:9px}.tb-index .btn.primary:hover{background:#066a75}
 .tb-index #backCourses{color:#087e8b}
 @media(max-width:650px){.tb-index .tb-chapter{align-items:flex-start;flex-wrap:wrap}.tb-index .tb-chapter button{margin-left:53px}}
-</style><div class="tb-index"><button class="text-link" id="backCourses">← Course library</button><div style="margin-top:18px"><div class="method-tag">BEGINNER → ADVANCED LEARNING PATH</div><h1 class="page-title">'+m.name+'</h1><p class="page-desc">'+m.desc+'</p><p style="font-size:13px;color:#6f6264"><b>'+done+' of '+m.lessons.length+'</b> modules completed · '+pct+'% progress saved in this browser</p><div class="tb-progress"><span style="width:'+pct+'%"></span></div></div>';
+</style>`+'<div class="tb-index"><button class="text-link" id="backCourses">← Course library</button><div style="margin-top:18px"><div class="method-tag">BEGINNER → ADVANCED LEARNING PATH</div><h1 class="page-title">'+m.name+'</h1><p class="page-desc">'+m.desc+'</p><p style="font-size:13px;color:#6f6264"><b>'+done+' of '+m.lessons.length+'</b> modules completed · '+pct+'% progress saved in this browser</p><div class="tb-progress"><span style="width:'+pct+'%"></span></div></div>';
 groups.forEach((range,g)=>{const titleIndex=m.key==="UT"?g:Math.min(g,5);html+='<section class="tb-level-group"><div class="tb-level-heading"><span class="tb-level-number">LEVEL '+(g+1)+'</span><div><h2>'+levelNames[titleIndex].replace(/^LEVEL \d+ · /,"")+'</h2><p>'+levelDescriptions[titleIndex]+'</p></div></div><div class="tb-chapters">'+m.lessons.slice(range[0],range[1]).map((l,k)=>{const j=range[0]+k,id=i+"-"+j,ok=completed.includes(id);return '<article class="tb-chapter"><div class="tb-ch-num">'+String(j+1).padStart(2,"0")+'</div><div class="tb-ch-copy"><h3>'+l+'</h3><p>'+(ok?'<span class="tb-complete">✓ Completed · available for review</span>':'Topic-specific technical lesson · explanation, diagrams and practical application')+'</p></div><button class="btn '+(ok?'':'primary')+'" data-lesson="'+j+'">'+(ok?'Review module':'Start lesson →')+'</button></article>'}).join("")+'</div></section>';});
 html+='</div>';view.innerHTML=html;
 document.getElementById("backCourses").onclick=()=>go("courses");
