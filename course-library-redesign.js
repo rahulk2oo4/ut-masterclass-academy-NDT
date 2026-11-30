@@ -50,7 +50,7 @@ function topicPage(i,j){
  let lesson=null;
  try{
   if(window.NDT_TOPIC_CONTENT&&typeof window.NDT_TOPIC_CONTENT.build==="function"){
-   lesson=window.NDT_TOPIC_CONTENT.build({key:e.abbr,title:c[0],method:{name:e.title},book:b,base:null,curriculum:{}});
+   const topicKey=({"ET":"ECT","CR / DR":"CR/DR"}[e.abbr]||e.abbr); lesson=window.NDT_TOPIC_CONTENT.build({key:topicKey,title:c[0],method:{name:e.title},book:b,base:null,curriculum:{}});
   }
  }catch(err){console.warn("Topic-specific lesson profile unavailable:",err);}
  const paragraphs=lesson&&Array.isArray(lesson.paragraphs)&&lesson.paragraphs.length?lesson.paragraphs:String(c[1]||"").split(/\n\s*\n/).filter(Boolean);
