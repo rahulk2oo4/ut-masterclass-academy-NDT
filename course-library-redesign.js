@@ -1,5 +1,7 @@
 (function(){
 "use strict";
+const view=document.getElementById("view");
+if(!view){console.error("Course Library: #view container not found.");return;}
 const entries=[
 ["Ultrasonic Testing (UT)","UT","ut","Ultrasonic methods","Conventional ultrasonic inspection: wave physics, probes, instrument controls, calibration, scanning, measurement and interpretation.",0],
 ["Phased Array Ultrasonic Testing","PAUT","paut","Ultrasonic methods","Array probes, beam steering, focal laws, scan plans, encoded data and sectorial interpretation.",1],
@@ -44,6 +46,6 @@ function topicPage(i,j){selected=i;const e=entries[i],b=book(e.key);if(!b||!b.ch
 function refPage(key){const b=book(key);if(!b)return;const h='<main class="ndt-course-main"><div class="ndt-breadcrumb"><button data-home>Non-Destructive Evaluation Techniques</button> › Supporting references</div><h1>'+esc(b.title)+'</h1><p>'+esc(b.overview||'')+'</p><div class="ndt-method-index">'+grouped(b).map(g=>'<section class="ndt-topic-group"><h2>'+esc(g.name)+'</h2><ul>'+g.items.map(x=>'<li><button data-ref-topic="'+x.i+'" data-ref-key="'+key+'">'+esc(x.c[0])+'</button></li>').join('')+'</ul></section>').join('')+'</div></main>';view.innerHTML='<div class="ndt-course-shell">'+header()+'<div class="ndt-course-body">'+side(-1,-1)+h+'</div></div>';wire();}
 function refTopic(key,j){const b=book(key);if(!b||!b.chapters[j])return;const c=b.chapters[j],d=glossary(b),h=String(c[1]||'').split(/\n\s*\n/).filter(Boolean).map(p=>'<p>'+markTerms(esc(p),d)+'</p>').join('');view.innerHTML='<div class="ndt-course-shell">'+header()+'<div class="ndt-course-body">'+side(-1,-1)+'<main class="ndt-course-main"><div class="ndt-breadcrumb"><button data-home>Non-Destructive Evaluation Techniques</button> › <button data-open-ref="'+key+'">'+esc(b.title)+'</button> › '+esc(c[0])+'</div><h1>'+esc(c[0])+'</h1><article class="ndt-reading">'+h+'</article></main></div></div>';wire();}
 function openLibrary(){document.body.classList.add("ndt-course-mode");home();}
-function patchRoutes(){const oldGo=go;go=function(page){if(page==="courses"){openLibrary();document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page==="courses"));const c=document.getElementById("crumb");if(c)c.textContent="Course library";window.scrollTo(0,0);return;}document.body.classList.remove("ndt-course-mode");return oldGo(page);};openMethod=methodPage;openLesson=topicPage;}
-window.addEventListener("load",patchRoutes,{once:true});
+function patchRoutes(){const oldGo=window.go;if(typeof oldGo==="function"){window.go=function(page){if(page==="courses"){openLibrary();document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page==="courses"));const c=document.getElementById("crumb");if(c)c.textContent="Course library";window.scrollTo(0,0);return;}document.body.classList.remove("ndt-course-mode");return oldGo(page);};}document.addEventListener("click",function(ev){const btn=ev.target.closest("[data-page=\"courses\"]");if(!btn)return;ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();openLibrary();document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b===btn));const c=document.getElementById("crumb");if(c)c.textContent="Course library";window.scrollTo(0,0);},true);}
+patchRoutes();
 })();
