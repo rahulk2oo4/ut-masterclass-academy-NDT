@@ -461,8 +461,11 @@ function build(a){
  const baseVars=base&&base.variables?base.variables:[];
  const baseProcedure=base&&base.workflow?base.workflow:[];
  const titleClean=String(title).replace(/^\d+\s*[·.]\s*/,"");
- const heading=chosen?chosen.head:profile[2];
- const explanation=chosen?chosen.p:profile[3];
+ // Prefer a genuinely matched reference-book chapter over a broad fallback profile.
+ // Exact topic profiles remain first priority; otherwise teach from the closest mapped chapter.
+ const useMappedChapter=!sp&&methodChapter.length>0;
+ const heading=sp?sp.head:(useMappedChapter?chapter[0]:(chosen?chosen.head:profile[2]));
+ const explanation=sp?sp.p:(useMappedChapter?methodChapter:(chosen?chosen.p:profile[3]));
  const variables=chosen?chosen.v:profile[4];
  const example=chosen?chosen.ex:profile[5];
  const errors=chosen?chosen.err:profile[6];
@@ -472,7 +475,7 @@ function build(a){
  return {
   title:titleClean,heading:heading,paragraphs:explanation,variables:variables,example:example,
   errors:errors,terms:terms,formula:formula||"",
-  chapter:chapter?{title:chapter[0],paragraphs:methodChapter}:null,
+  chapter:chapter&&!useMappedChapter?{title:chapter[0],paragraphs:methodChapter}:null,
   equipment:baseEquip,procedure:baseProcedure,baseVariables:baseVars,
   limits:base&&base.limits?base.limits:[],
   lessonLead:lead,lessonPoints:c.points||[],diagram:diagram(profile[0],title,key),
