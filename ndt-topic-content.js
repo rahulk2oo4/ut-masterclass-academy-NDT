@@ -493,6 +493,7 @@ function build(a){
   chapter:chapter&&!useMappedChapter?{title:chapter[0],paragraphs:methodChapter}:null,
   equipment:baseEquip,procedure:baseProcedure,baseVariables:baseVars,
   limits:base&&base.limits?base.limits:[],
+  references:book&&book.sources?book.sources:[],
   lessonLead:lead,lessonPoints:c.points||[],diagram:diagram(profile[0],title,key),
   profileId:profile[0],specific:!!sp,exactSpecific:!!sp,referenceImages:referenceImages
  };
