@@ -471,6 +471,21 @@ function build(a){
  const errors=chosen?chosen.err:profile[6];
  const terms=chosen?chosen.terms:profile[7];
  const formula=chosen?chosen.f:profile[8];
+ const imageCatalog={
+  UT:[{src:"https://ims.evidentscientific.com/es/applications/media_108bc2780f71e775965e4b98cd4b17e127effefb6.jpg?format=jpg&optimize=medium&width=750",alt:"Ultrasonic scanner mounted on a steel pipe weld",caption:"Industrial ultrasonic scanner and probe arrangement on a curved pipe.",source:"https://ims.evidentscientific.com/es/applications/inspecting-long-seam-welds-efficiently-and-easily-using-the-axseam-scanner"}],
+  PAUT:[{src:"https://www.jireh.com/media/images/Jose_Miguel_Fematt_Sanchez1.2e16d0ba.fill-600x600.jpg",alt:"Encoded multi-probe scanner on a pipe weld",caption:"Industrial encoded scanner arrangement with phased-array and TOFD probe holders.",source:"https://www.jireh.com/products/rotix-4-probe-weld-scanner-w-pps/"}],
+  TOFD:[{src:"https://www.jireh.com/media/images/Jose_Miguel_Fematt_Sanchez1.2e16d0ba.fill-600x600.jpg",alt:"Multi-probe scanner for PAUT and TOFD inspection",caption:"A multi-probe encoded weld scanner showing the practical inspection arrangement.",source:"https://www.jireh.com/products/rotix-4-probe-weld-scanner-w-pps/"}],
+  RT:[{src:"https://atslab.com/wp-content/uploads/2024/07/Nondestructive_Testing_NDT_Radiographic-Weld.jpg",alt:"Industrial radiograph showing weld porosity",caption:"Radiographic image used to examine volumetric weld indications.",source:"https://atslab.com/inspection/inspection-services/radiographic-weld-inspections/"}],
+  MT:[{src:"https://magnaflux.com/Files/Images/Blog-Images/NDT_Magnuflux_E_940.jpg",alt:"Fluorescent magnetic particle inspection of a cylindrical part",caption:"Fluorescent magnetic particles reveal surface-breaking indications under UV illumination.",source:"https://magnaflux.com/Magnaflux/Blog/Fluorescent-Mag-Particle-Inspection-Video"}],
+  PT:[{src:"https://www.formatndt.co.uk/wp-content/uploads/2023/11/AdobeStock_363463070-1024x683.jpeg",alt:"Red dye penetrant applied to a welded steel bracket",caption:"Visible penetrant application during liquid penetrant inspection.",source:"https://www.formatndt.co.uk/services/liquid-penetrant/"}],
+  VT:[{src:"https://www.endoscopen.nl/media/wysiwyg/Lasinspectie/Lasinspectie4.JPG",alt:"Close-up of a weld seam for visual inspection",caption:"Close visual examination of a weld surface and bead profile.",source:"https://www.endoscopen.nl/lasinspectie"}],
+  ECT:[{src:"https://5341826.fs1.hubspotusercontent-na1.net/hubfs/5341826/Small%20Padded%20Surface%20ECA%20probe%20Aerospace%20%288%29.jpg",alt:"Eddy current array probe on a machined metal shaft",caption:"An electromagnetic array probe positioned on a conductive component.",source:"https://blog.eddyfi.com/en/electromagnetic-testing-eddyfi-technologies-probes-leading-the-way"}],
+  LT:[{src:"https://www.kasag.com/fileadmin/user_upload/Heliumleckagetest_Schn%C3%BCffelmodus_02.jpg",alt:"Technician performing helium leak testing on pipework",caption:"Helium leak detection in sniffing mode on a stainless-steel assembly.",source:"https://www.kasag.com/es/servicios-ofrecidos/ensayos-no-destructivos/"}],
+  AE:[{src:"https://besgroup.com/app/uploads/2023/11/Asset-Reliability-Accoustic-Emission-Test-Pressure-Gas-Tank-Copy-Copy-scaled.jpg",alt:"Acoustic emission sensor mounted on a storage tank",caption:"Sensor and cable arrangement used for acoustic emission monitoring.",source:"https://besgroup.com/services/inspection/inspection-services/storage-tanks/tank-remedial-work-signoffs/"}],
+  IRT:[{src:"https://assets.tequipment.net/assets/1/7/Improve_Plant_Reliability.jpg",alt:"Infrared thermogram of industrial motor and pipework",caption:"Thermal image showing temperature distribution across industrial equipment.",source:"https://www.tequipment.net/FLIR/E53-refurb/Building-and-Industrial-Thermal-Imagers/"}],
+  "CR/DR":[{src:"https://www.bakerhughes.com/sites/bakerhughes/files/2022-05/ip_plates_1_0.jpg",alt:"Computed radiography phosphor imaging plates loaded into a reader",caption:"Phosphor imaging plates being handled at a computed radiography reader.",source:"https://www.bakerhughes.com/waygate-technologies/film-and-digital-imaging-fdi/computed-digital-radiography-crdr/phosphor-imaging-plates"}]
+ };
+ const referenceImages=imageCatalog[key]||imageCatalog.GENERAL||[];
  const lead=c.why||("By the end of this lesson, explain "+titleClean.toLowerCase()+" and identify the setup variables that control its reliability in "+(m.name||key)+".");
  return {
   title:titleClean,heading:heading,paragraphs:explanation,variables:variables,example:example,
@@ -479,7 +494,7 @@ function build(a){
   equipment:baseEquip,procedure:baseProcedure,baseVariables:baseVars,
   limits:base&&base.limits?base.limits:[],
   lessonLead:lead,lessonPoints:c.points||[],diagram:diagram(profile[0],title,key),
-  profileId:profile[0],specific:!!sp,exactSpecific:!!sp
+  profileId:profile[0],specific:!!sp,exactSpecific:!!sp,referenceImages:referenceImages
  };
 }
 window.NDT_TOPIC_CONTENT={build:build,diagram:diagram};
