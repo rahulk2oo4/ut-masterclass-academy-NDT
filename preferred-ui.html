@@ -37,7 +37,14 @@
     <button data-page="exams"><span class="ico">◷</span>Final examinations</button>
     <button data-page="certificates"><span class="ico">♧</span>Certificates</button>
   </nav></div>
-  <div class="nav-group" style="margin-top:25px"><div class="nav-label">ACADEMY</div><nav class="nav"><button class="active" data-page="about"><span class="ico">ⓘ</span>About NDT</button></nav></div>
+  <div class="nav-group" style="margin-top:25px"><div class="nav-label">ABOUT</div><nav class="nav about-nav">
+    <button class="active" data-page="about" data-about-anchor="about-intro"><span class="ico">ⓘ</span>About</button>
+    <button data-page="about" data-about-anchor="about-careers"><span class="ico">♙</span>Careers in Nondestructive Testing and Evaluation</button>
+    <button data-page="about" data-about-anchor="about-physics"><span class="ico">⚛</span>Physics</button>
+    <button data-page="about" data-about-anchor="about-techniques"><span class="ico">◈</span>Techniques</button>
+    <button data-page="about" data-about-anchor="about-engineering"><span class="ico">⚙</span>NDE Engineering</button>
+    <button data-page="about" data-about-anchor="about-glossary"><span class="ico">☷</span>Glossary</button>
+  </nav></div>
   <div class="side-note"><strong>Theory-first learning</strong>Study principles, terminology, formulas and interpretation concepts at your own pace.</div>
 </aside>
 <main class="main">
@@ -1019,7 +1026,45 @@ function showAboutDetail(card){
  const close=()=>{modal.remove();document.removeEventListener("keydown",keyClose);};const keyClose=e=>{if(e.key==="Escape")close();};
  modal.addEventListener("click",e=>{if(e.target===modal)close();});modal.querySelector(".about-detail-close").addEventListener("click",close);document.addEventListener("keydown",keyClose);document.body.appendChild(modal);modal.querySelector(".about-detail-close").focus();
 }
+
+/* Additional About-menu learning sections */
+const aboutSections=view.querySelectorAll(".about-section");
+aboutSections.forEach(sec=>{
+ const heading=sec.querySelector("h2")?.textContent||"";
+ if(heading.includes("NDT jobs"))sec.id="about-careers";
+ if(heading.includes("Major NDT methods"))sec.id="about-techniques";
+});
+const intro=view.querySelector(".about-hero");if(intro)intro.id="about-intro";
+const extra=document.createElement("div");
+extra.innerHTML=`
+<section class="about-section" id="about-physics"><div class="about-kicker">06 / PHYSICS</div><h2>Physics behind NDT</h2><p>Every NDT method relies on a physical interaction between the test material and an energy source or field. Understanding that interaction helps an inspector choose a suitable method, recognise limitations and interpret indications responsibly.</p><div class="about-grid">
+<article class="about-card"><div><h3>Ultrasonic physics</h3><p>Sound-wave generation, frequency, wavelength, velocity, reflection, refraction, attenuation, beam spread and acoustic impedance govern ultrasonic inspection.</p></div></article>
+<article class="about-card"><div><h3>Electromagnetic principles</h3><p>Magnetic fields, magnetic flux leakage, permeability, electrical conductivity and induced eddy currents support MT, MFL and ET applications.</p></div></article>
+<article class="about-card"><div><h3>Radiation and imaging</h3><p>X-ray and gamma-ray attenuation through matter creates radiographic contrast. Thickness, density, energy and geometry influence image formation.</p></div></article>
+<article class="about-card"><div><h3>Optical, thermal and capillary effects</h3><p>Light reflection, surface wetting and capillary action, infrared emission and heat flow form the basis of visual, penetrant and thermographic examinations.</p></div></article>
+</div></section>
+<section class="about-section" id="about-engineering"><div class="about-kicker">07 / ENGINEERING</div><h2>NDE Engineering</h2><p>NDE engineering connects inspection physics with materials, component design, manufacturing processes, damage mechanisms and service conditions. It turns examination results into traceable engineering evidence.</p><div class="about-grid">
+<article class="about-card"><div><h3>Inspection planning</h3><p>Define the component, material, geometry, likely damage mechanisms, required coverage, access, method and technique before examination.</p></div></article>
+<article class="about-card"><div><h3>Procedure and qualification</h3><p>Develop or apply controlled procedures, demonstrate capability where required, select reference standards and establish essential variables.</p></div></article>
+<article class="about-card"><div><h3>Data evaluation</h3><p>Review signal or image quality, locate and characterise indications, assess sizing uncertainty and compare results with specified acceptance criteria.</p></div></article>
+<article class="about-card"><div><h3>Asset integrity decisions</h3><p>Combine NDE findings with design, materials and operating information to support fitness-for-service, maintenance and repair decisions by authorised personnel.</p></div></article>
+</div></section>
+<section class="about-section" id="about-glossary"><div class="about-kicker">08 / TERMINOLOGY</div><h2>NDT / NDE Glossary</h2><p>Common terms used in inspection procedures, reports and technical discussions.</p><div class="about-list"><dl>
+<dt><b>Discontinuity</b></dt><dd>A break or interruption in the normal physical structure of a material.</dd>
+<dt><b>Indication</b></dt><dd>A response or signal from an examination that may require interpretation.</dd>
+<dt><b>Defect</b></dt><dd>A discontinuity that does not meet specified acceptance criteria.</dd>
+<dt><b>Calibration</b></dt><dd>Comparison with a reference standard to establish or verify measurement response, as required by the method and procedure.</dd>
+<dt><b>Sensitivity</b></dt><dd>The ability of an examination system to respond to relevant features or reflectors.</dd>
+<dt><b>Reference standard</b></dt><dd>A block, specimen or artefact with known features used for calibration, verification or comparison.</dd>
+<dt><b>Acceptance criteria</b></dt><dd>Specified limits used to determine whether an examination result is acceptable.</dd>
+<dt><b>Coverage</b></dt><dd>The portion or volume of a component examined using the specified technique.</dd>
+<dt><b>False indication</b></dt><dd>An indication that is not caused by a relevant material discontinuity.</dd>
+<dt><b>Procedure</b></dt><dd>A documented instruction defining how an examination is to be performed.</dd>
+</dl></div></section>`;
+view.querySelector(".about-ndt").append(extra);
 view.querySelectorAll(".about-card,.about-era,.about-method,.about-role").forEach(card=>{card.classList.add("about-clickable");card.setAttribute("role","button");card.setAttribute("tabindex","0");card.setAttribute("aria-haspopup","dialog");card.addEventListener("click",()=>showAboutDetail(card));card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showAboutDetail(card);}});});
+document.querySelectorAll("[data-about-anchor]").forEach(btn=>btn.addEventListener("click",()=>{if(!document.querySelector("#about-intro"))about();setTimeout(()=>document.getElementById(btn.dataset.aboutAnchor)?.scrollIntoView({behavior:"smooth",block:"start"}),40);}));
+
 
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
